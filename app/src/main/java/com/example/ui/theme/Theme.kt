@@ -1,52 +1,70 @@
 package com.example.ui.theme
 
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme =
-  darkColorScheme(primary = Purple80, secondary = PurpleGrey80, tertiary = Pink80)
-
-private val LightColorScheme =
-  lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40,
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+private val DarkColorScheme = darkColorScheme(
+    primary = CrimsonPrimary,
     onPrimary = Color.White,
+    primaryContainer = CrimsonContainer,
+    onPrimaryContainer = OnCrimsonContainer,
+    secondary = AmberSecondary,
+    onSecondary = Color(0xFF1E1200),
+    secondaryContainer = AmberContainer,
+    onSecondaryContainer = OnAmberContainer,
+    tertiary = CyanTertiary,
+    onTertiary = Color(0xFF001E2E),
+    tertiaryContainer = CyanContainer,
+    onTertiaryContainer = OnCyanContainer,
+    background = ObsidianBackground,
+    onBackground = StudioTextPrimary,
+    surface = ObsidianSurface,
+    onSurface = StudioTextPrimary,
+    surfaceVariant = ObsidianSurfaceContainer,
+    onSurfaceVariant = StudioTextSecondary,
+    surfaceContainer = ObsidianSurfaceContainer,
+    surfaceContainerHigh = ObsidianSurfaceHigh,
+    outline = ObsidianOutline
+)
+
+private val LightColorScheme = lightColorScheme(
+    primary = CrimsonPrimaryLight,
+    onPrimary = Color.White,
+    primaryContainer = CrimsonContainerLight,
+    onPrimaryContainer = OnCrimsonContainerLight,
+    secondary = AmberSecondaryLight,
     onSecondary = Color.White,
+    secondaryContainer = AmberContainerLight,
+    onSecondaryContainer = OnAmberContainerLight,
+    tertiary = CyanTertiaryLight,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
-  )
+    tertiaryContainer = CyanContainerLight,
+    onTertiaryContainer = OnCyanContainerLight,
+    background = DaylightBackground,
+    onBackground = DaylightTextPrimary,
+    surface = DaylightSurface,
+    onSurface = DaylightTextPrimary,
+    surfaceVariant = DaylightSurfaceContainer,
+    onSurfaceVariant = DaylightTextSecondary,
+    surfaceContainer = DaylightSurfaceContainer,
+    surfaceContainerHigh = DaylightSurfaceHigh,
+    outline = DaylightOutline
+)
 
 @Composable
-fun MyApplicationTheme(
-  darkTheme: Boolean = isSystemInDarkTheme(),
-  // Dynamic color is available on Android 12+
-  dynamicColor: Boolean = true,
-  content: @Composable () -> Unit,
+fun StreamScopeTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit
 ) {
-  val colorScheme =
-    when {
-      dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-        val context = LocalContext.current
-        if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-      }
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
 
-      darkTheme -> DarkColorScheme
-      else -> LightColorScheme
-    }
-
-  MaterialTheme(colorScheme = colorScheme, typography = Typography, content = content)
+    MaterialTheme(
+        colorScheme = colorScheme,
+        typography = Typography,
+        content = content
+    )
 }

@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and YouTube connection metadata",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name"
+        },
+        "youtubeChannelTitle": {
+          "type": "string",
+          "description": "Connected YouTube channel title if authorized"
+        },
+        "youtubeConnected": {
+          "type": "boolean",
+          "description": "Whether the user has authorized YouTube Data API access"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "youtubeConnected", "createdAt", "updatedAt"]
+    },
+    "SavedVideo": {
+      "title": "SavedVideo",
+      "description": "A user-saved YouTube video in their Queue, History, or Favorites",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner"
+        },
+        "videoId": {
+          "type": "string",
+          "description": "11-character YouTube video ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Video title"
+        },
+        "channelTitle": {
+          "type": "string",
+          "description": "YouTube channel title"
+        },
+        "thumbnailUrl": {
+          "type": "string",
+          "description": "Video thumbnail URL"
+        },
+        "durationFormatted": {
+          "type": "string",
+          "description": "Formatted duration label"
+        },
+        "bucket": {
+          "type": "string",
+          "enum": ["QUEUE", "HISTORY", "FAVORITE"],
+          "description": "Collection bucket for the saved video"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "videoId", "title", "channelTitle", "thumbnailUrl", "durationFormatted", "bucket", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profile document scoped to owner UID"
+    },
+    "/users/{userId}/saved_videos/{savedId}": {
+      "schema": { "$ref": "#/entities/SavedVideo" },
+      "description": "User-scoped saved videos for queue, watch history, and favorites"
+    }
+  }
+}

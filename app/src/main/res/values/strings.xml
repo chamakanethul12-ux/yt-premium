@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">StreamScope</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_ask_ai">Ask AI</string>
+    <string name="nav_account">Account</string>
+    <string name="search_hint">Search videos, #hashtags, channels, or paste YouTube URL</string>
+    <string name="cd_search">Search YouTube</string>
+    <string name="cd_clear_search">Clear search query</string>
+    <string name="cd_play_video">Play video</string>
+    <string name="cd_pause_video">Pause video</string>
+    <string name="cd_add_to_queue">Add to queue</string>
+    <string name="cd_remove_from_queue">Remove from queue</string>
+    <string name="cd_next_video">Next in queue</string>
+    <string name="cd_rewind_10">Rewind 10 seconds</string>
+    <string name="cd_forward_10">Forward 10 seconds</string>
+    <string name="cd_pip">Enter Picture-in-Picture</string>
+    <string name="cd_sleep_timer">Sleep timer</string>
+    <string name="cd_captions">Toggle captions</string>
+    <string name="cd_expand_player">Expand player</string>
+    <string name="cd_collapse_player">Collapse player</string>
+    <string name="cd_close_player">Close player</string>
+    <string name="cd_send_prompt">Send message</string>
+    <string name="cd_sign_out">Sign out</string>
+    <string name="cd_connect_youtube">Connect YouTube account</string>
+    <string name="youtube_auth_title">Connect Your YouTube Account</string>
+    <string name="youtube_auth_body">Authorize StreamScope with your Google/YouTube account to search YouTube, browse your playlists, liked videos, and subscriptions—no static API key required. You can also paste any YouTube URL or 11-character video ID directly into the search bar.</string>
+    <string name="official_player_notice">Playing via the official YouTube embedded player. Standard YouTube playback and ad policies apply.</string>
+    <string name="empty_queue_title">Your Up Next queue is empty</string>
+    <string name="empty_queue_body">Tap the queue button on any search result or generate a playlist in Ask AI.</string>
+    <string name="empty_results_title">No videos found</string>
+    <string name="empty_results_body">Try another keyword, channel name, or #hashtag.</string>
 </resources>
