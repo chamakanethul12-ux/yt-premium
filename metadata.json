@@ -1,0 +1,6 @@
+{
+  "name": "StreamScope",
+  "description": "Search YouTube videos, browse channels and hashtags, queue playback with official YouTube embed controls, PiP, sleep timer, and Gemini Video Q&A.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
